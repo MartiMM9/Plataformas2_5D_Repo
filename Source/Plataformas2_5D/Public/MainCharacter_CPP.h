@@ -5,11 +5,13 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Camera/CameraComponent.h"
+#include "Components/SphereComponent.h"
 #include "MainCharacter_CPP.generated.h"
 
 //class UCameraComponent; //referencia blanda (no incluye el codigo, solo funciona en este codigo)
 class UInputMappingContext;
 class UInputAction;
+class UAnimMontage;
 struct FInputActionValue;
 
 UCLASS() //Macro
@@ -26,13 +28,54 @@ protected:
 	virtual void BeginPlay() override; //override es solo informativo
 	//virtual hace que se priorice la funcion heredada
 
-public:	
+public:
+	int combo;
+	int lastCombo;
+	bool death;
+	float movement;
+	float damage;
+	float specialDamage;
+	bool isHit;
+	
+	FTimerHandle timer;
+	
+	//Components
 	UPROPERTY(EditAnywhere, Category = Components)
 	UCameraComponent* Camera;
+	UPROPERTY(EditAnywhere, Category = Components)
+	USphereComponent* leftPunch;
+	UPROPERTY(EditAnywhere, Category = Components)
+	USphereComponent* rightPunch;
+	UPROPERTY(EditAnywhere, Category = Components)
+	USphereComponent* kick;
+	
+	//Inputs
 	UPROPERTY(EditAnywhere, Category = Inputs)
 	UInputMappingContext* mappingContext;
 	UPROPERTY(EditAnywhere, Category = Inputs)
 	UInputAction* moveAction;
+	UPROPERTY(EditAnywhere, Category = Inputs)
+	UInputAction* jumpAction;
+	UPROPERTY(EditAnywhere, Category = Inputs)
+	UInputAction* attackAction;
+	UPROPERTY(EditAnywhere, Category = Inputs)
+	UInputAction* crouchAction;
+	UPROPERTY(EditAnywhere, Category = Inputs)
+	UInputAction* specialAttackAction;
+	UPROPERTY(EditAnywhere, Category = Inputs)
+	UInputAction* pauseAction;
+	
+	//AnimMontage
+	UPROPERTY(EditAnywhere, Category = AnimMontage)
+	UAnimMontage* attack1AnimMontage;
+	UPROPERTY(EditAnywhere, Category = AnimMontage)
+	UAnimMontage* attack2AnimMontage;
+	UPROPERTY(EditAnywhere, Category = AnimMontage)
+	UAnimMontage* attack3AnimMontage;
+	UPROPERTY(EditAnywhere, Category = AnimMontage)
+	UAnimMontage* specialAttackAnimMontage;
+	UPROPERTY(EditAnywhere, Category = AnimMontage)
+	UAnimMontage* hitAnimMontage;
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
@@ -41,5 +84,19 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override; //Sirve para setear los input
 	
 	void Move(const FInputActionValue& value);
-
+	void StopMovement();
+	void Attack(const FInputActionValue& value);
+	void ContinueCombo();
+	void SpecialAttack(const FInputActionValue& value);
+	void Jumping(const FInputActionValue& value);
+	void Crouching(const FInputActionValue& value);
+	void Pause(const FInputActionValue& value);
+	UFUNCTION()
+	void OnAttackBeginOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor, 
+		UPrimitiveComponent* otherComponent, int otherBodyIndex,
+		bool fromSweep, const FHitResult& sweepResult);
+	void ActivateColliders();
+	void DisableColliders();
+	void TakeDamage(float _damage);
+	void StopHit();
 };
