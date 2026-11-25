@@ -64,6 +64,15 @@ void AMainCharacter_CPP::BeginPlay()
 	
 	DisableColliders();
 	
+	GetWorld()->GetTimerManager().SetTimer(timer, this,&AMainCharacter_CPP::ResetInstance, 0.2f);
+	
+	gameplayWidget = CreateWidget<UUI_CPP>(playerController, uiCPPClass);
+	if (IsValid(gameplayWidget))
+	{
+		gameplayWidget->AddToViewport();
+		gameplayWidget->UpdateLifeBar();
+		gameplayWidget->UpdateCollectableText();
+	}
 	//UE_Log(LogTemp, Log, TEXT("Antonio halcon patina mogollon")); //Es un log que aparece en la consola
 	//GEngine->AddOnScreenDebugMessage(-1, 10, FColor::Red, TEXT("Antonio halcon patina mogollon")); //Es el print string de blueprints
 }
@@ -286,7 +295,7 @@ void AMainCharacter_CPP::TakeDamage(float _damage)
 				&AMainCharacter_CPP::StopHit, attack2AnimMontage->GetPlayLength());
 	}
 	
-	 //Acceder a la UI y actualizar la barra de vida
+	gameplayWidget->UpdateLifeBar();
 }
 
 void AMainCharacter_CPP::StopHit()
@@ -298,5 +307,15 @@ void AMainCharacter_CPP::StopHit()
 		return;
 	}
 	EnableInput(playerController);
+}
+
+void AMainCharacter_CPP::ResetInstance()
+{
+	UMyGameInstance_CPP* gameInstance = Cast<UMyGameInstance_CPP>(GetGameInstance());
+	if (IsValid(gameInstance))
+	{
+		gameInstance->life = gameInstance->lifeMax;
+		gameInstance->collectables = 0;
+	}
 }
 

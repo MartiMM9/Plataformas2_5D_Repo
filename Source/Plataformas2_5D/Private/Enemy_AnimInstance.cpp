@@ -8,9 +8,11 @@
 void UEnemy_AnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 {
 	Super::NativeUpdateAnimation(DeltaSeconds);
-	
-	speed = FMath::Abs(enemy->GetCharacterMovement()->Velocity.X);
-	death = enemy->death;
+	if (IsValid(enemy))
+	{
+		speed = FMath::Abs(enemy->GetCharacterMovement()->Velocity.X);
+		death = enemy->death;
+	}
 }
 
 void UEnemy_AnimInstance::NativeInitializeAnimation()

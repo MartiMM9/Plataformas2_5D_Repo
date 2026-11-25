@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "UI_CPP.h"
 #include "GameFramework/Character.h"
 #include "Camera/CameraComponent.h"
 #include "Components/SphereComponent.h"
@@ -38,6 +39,8 @@ public:
 	bool isHit;
 	
 	FTimerHandle timer;
+	FTimerHandle timer2;
+	FTimerHandle timer3;
 	
 	//Components
 	UPROPERTY(EditAnywhere, Category = Components)
@@ -48,6 +51,10 @@ public:
 	USphereComponent* rightPunch;
 	UPROPERTY(EditAnywhere, Category = Components)
 	USphereComponent* kick;
+	UPROPERTY(EditAnywhere, Category = UIComponents)
+	TSubclassOf<UUI_CPP> uiCPPClass; //Esto es una clase
+	UPROPERTY(EditAnywhere, Category = UIComponents)
+	UUI_CPP* gameplayWidget; //Esto es un objeto
 	
 	//Inputs
 	UPROPERTY(EditAnywhere, Category = Inputs)
@@ -99,4 +106,5 @@ public:
 	void DisableColliders();
 	void TakeDamage(float _damage);
 	void StopHit();
+	void ResetInstance();
 };

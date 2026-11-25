@@ -98,7 +98,9 @@ void AEnemyController_CPP::TakeDamage(float _damage)
 	else
 	{
 		DisableColliders();
-		
+		PlayAnimMontage(hitAnimMontage);
+		onHit = true;
+		GetWorld()->GetTimerManager().SetTimer(timer, this, &AEnemyController_CPP::StopHit, hitAnimMontage->GetPlayLength());
 	}
 }
 
@@ -124,6 +126,21 @@ void AEnemyController_CPP::DisableColliders()
 
 void AEnemyController_CPP::Attack()
 {
-	GEngine->AddOnScreenDebugMessage(-1, 10, FColor::Red, TEXT("Pillado"));
+	if (isPunching == false && onHit == false && death == false)
+	{
+		PlayAnimMontage(attackAnimMontage);
+		isPunching = true;
+		GetWorld()->GetTimerManager().SetTimer(timer2, this, &AEnemyController_CPP::StopPunching, attackAnimMontage->GetPlayLength());
+	}
+}
+
+void AEnemyController_CPP::StopPunching()
+{
+	isPunching = false;
+}
+
+void AEnemyController_CPP::StopHit()
+{
+	onHit = false;
 }
 

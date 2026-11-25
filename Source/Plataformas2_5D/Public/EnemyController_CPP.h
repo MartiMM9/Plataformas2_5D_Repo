@@ -37,6 +37,9 @@ public:
 	float damage;
 	AMainCharacter_CPP* player;
 	
+	FTimerHandle timer;
+	FTimerHandle timer2;
+	
 	//Components
 	UPROPERTY(EditAnywhere)
 	UPawnSensingComponent* pawnSensing;
@@ -59,10 +62,13 @@ public:
 	UFUNCTION()
 	void OnMoveCompleted(FAIRequestID requestID, EPathFollowingResult::Type result);
 	void TakeDamage(float _damage);
+	UFUNCTION()
 	void OnAttackBeginOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor, 
 		UPrimitiveComponent* otherComponent, int otherBodyIndex,
 		bool fromSweep, const FHitResult& sweepResult);
 	void ActivateColliders();
 	void DisableColliders();
 	void Attack();
+	void StopPunching();
+	void StopHit();
 };
