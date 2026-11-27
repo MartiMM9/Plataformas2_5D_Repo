@@ -7,6 +7,7 @@
 #include "GameFramework/Character.h"
 #include "Camera/CameraComponent.h"
 #include "Components/SphereComponent.h"
+#include "Sound/SoundCue.h"
 #include "MainCharacter_CPP.generated.h"
 
 //class UCameraComponent; //referencia blanda (no incluye el codigo, solo funciona en este codigo)
@@ -34,7 +35,9 @@ public:
 	int lastCombo;
 	bool death;
 	float movement;
+	UPROPERTY(EditAnywhere, Category = Values)
 	float damage;
+	UPROPERTY(EditAnywhere, Category = Values)
 	float specialDamage;
 	bool isHit;
 	
@@ -83,6 +86,16 @@ public:
 	UAnimMontage* specialAttackAnimMontage;
 	UPROPERTY(EditAnywhere, Category = AnimMontage)
 	UAnimMontage* hitAnimMontage;
+	
+	//Sonidos
+	UPROPERTY(EditAnywhere, Category = Sound)
+	USoundBase* deathSound;
+	UPROPERTY(EditAnywhere, Category = Sound)
+	USoundCue* stepsCue;
+	UPROPERTY(EditAnywhere, Category = Sound)
+	USoundCue* hitsCue;
+	UPROPERTY(EditAnywhere, Category = Sound)
+	USoundCue* punchesCue;
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

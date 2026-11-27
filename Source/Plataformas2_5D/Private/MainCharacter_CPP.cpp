@@ -9,7 +9,9 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "MyGameInstance_CPP.h"
+#include "SoundManager_CPP.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AMainCharacter_CPP::AMainCharacter_CPP()
@@ -153,6 +155,8 @@ void AMainCharacter_CPP::Attack(const FInputActionValue& value)
 	{
 		combo++;
 	}
+	
+	DisableColliders();
 }
 
 void AMainCharacter_CPP::ContinueCombo()
@@ -201,6 +205,19 @@ void AMainCharacter_CPP::Jumping(const FInputActionValue& value)
 	if (combo<1)
 	{
 		Jump();
+		
+		USoundManager_CPP* audioManager = GetGameInstance()->GetSubsystem<USoundManager_CPP>();
+		if (IsValid(audioManager))
+		{
+			audioManager->PlaySFX(stepsCue, GetActorLocation());
+		}
+		
+		//UGameplayStatics::PlaySoundAtLocation(this, stepsCue, GetActorLocation());
+		//UGameplayStatics::PlaySound2D(this, stepsCue);
+		
+		//UAudioComponent* audio = UGameplayStatics::SpawnSound2D(this, stepsCue);
+		//UAudioComponent* audio2 = UGameplayStatics::SpawnSoundAtLocation(this, stepsCue, GetActorLocation());
+		//UAudioComponent* audio3 = UGameplayStatics::SpawnSoundAttached(stepsCue, leftPunch);
 	}
 }
 
@@ -292,7 +309,7 @@ void AMainCharacter_CPP::TakeDamage(float _damage)
 		PlayAnimMontage(hitAnimMontage);
 		isHit = true;
 		GetWorld()->GetTimerManager().SetTimer(timer, this,
-				&AMainCharacter_CPP::StopHit, attack2AnimMontage->GetPlayLength());
+				&AMainCharacter_CPP::StopHit, hitAnimMontage->GetPlayLength());
 	}
 	
 	gameplayWidget->UpdateLifeBar();

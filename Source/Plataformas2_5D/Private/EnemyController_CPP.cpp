@@ -35,6 +35,8 @@ void AEnemyController_CPP::BeginPlay()
 	}
 	
 	clawCollider->OnComponentBeginOverlap.AddDynamic(this, &AEnemyController_CPP::OnAttackBeginOverlap);
+	
+	DisableColliders();
 }
 
 // Called every frame
@@ -42,7 +44,7 @@ void AEnemyController_CPP::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (playerDetected && !isPunching && !death && IsValid(player))
+	if (playerDetected && !isPunching && !death && IsValid(player) && !player->death)
 	{
 		AAIController* aiController = Cast<AAIController>(GetController());
 		if (IsValid(aiController))
@@ -93,6 +95,8 @@ void AEnemyController_CPP::TakeDamage(float _damage)
 	
 	if (life <= 0)
 	{
+		StopAnimMontage(hitAnimMontage);
+		StopAnimMontage(attackAnimMontage);
 		death = true;
 	}
 	else
@@ -111,6 +115,11 @@ void AEnemyController_CPP::OnAttackBeginOverlap(UPrimitiveComponent* overlappedC
 	if (IsValid(_player))
 	{
 		_player->TakeDamage(damage);
+		//GEngine->AddOnScreenDebugMessage(-1, 10, FColor::Red, TEXT("PUM TE PEGO"));
+	}
+	else
+	{
+		//GEngine->AddOnScreenDebugMessage(-1, 10, FColor::Red, TEXT("Tu quien ere"));
 	}
 }
 

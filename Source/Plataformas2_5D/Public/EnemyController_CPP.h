@@ -43,6 +43,7 @@ public:
 	//Components
 	UPROPERTY(EditAnywhere)
 	UPawnSensingComponent* pawnSensing;
+	UPROPERTY(EditAnywhere)
 	USphereComponent* clawCollider;
 	
 	//AnimMontage
