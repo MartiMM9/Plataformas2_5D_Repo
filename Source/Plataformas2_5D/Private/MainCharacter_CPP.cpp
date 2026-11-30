@@ -106,7 +106,7 @@ void AMainCharacter_CPP::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 void AMainCharacter_CPP::Move(const FInputActionValue& value)
 {
-	if (combo > 0)
+	if (combo > 0 || death)
 	{
 		return;
 	}
@@ -131,7 +131,7 @@ void AMainCharacter_CPP::StopMovement()
 
 void AMainCharacter_CPP::Attack(const FInputActionValue& value)
 {
-	if (GetCharacterMovement()->IsFalling())
+	if (GetCharacterMovement()->IsFalling() || death)
 	{
 		return;
 	}
@@ -187,7 +187,7 @@ void AMainCharacter_CPP::ContinueCombo()
 
 void AMainCharacter_CPP::SpecialAttack(const FInputActionValue& value)
 {
-	if (GetCharacterMovement()->IsFalling())
+	if (GetCharacterMovement()->IsFalling() || death)
 	{
 		return;
 	}
@@ -202,6 +202,11 @@ void AMainCharacter_CPP::SpecialAttack(const FInputActionValue& value)
 
 void AMainCharacter_CPP::Jumping(const FInputActionValue& value)
 {
+	if (death)
+	{
+		return;
+	}
+	
 	if (combo<1)
 	{
 		Jump();
@@ -223,6 +228,11 @@ void AMainCharacter_CPP::Jumping(const FInputActionValue& value)
 
 void AMainCharacter_CPP::Crouching(const FInputActionValue& value)
 {
+	if (death)
+	{
+		return;
+	}
+	
 	if (!IsCrouched())
 	{
 		Crouch();
@@ -235,6 +245,10 @@ void AMainCharacter_CPP::Crouching(const FInputActionValue& value)
 
 void AMainCharacter_CPP::Pause(const FInputActionValue& value)
 {
+	if (death)
+	{
+		return;
+	}
 }
 
 void AMainCharacter_CPP::OnAttackBeginOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor,
@@ -297,6 +311,11 @@ void AMainCharacter_CPP::TakeDamage(float _damage)
 	if (gameInstance->life <= 0)
 	{
 		death = true;
+		DisableColliders();
+		StopAnimMontage(attack1AnimMontage);
+		StopAnimMontage(attack2AnimMontage);
+		StopAnimMontage(attack3AnimMontage);
+		StopAnimMontage(specialAttackAnimMontage);
 		//Acceder a UI de muerte
 	}
 	else
@@ -333,6 +352,32 @@ void AMainCharacter_CPP::ResetInstance()
 	{
 		gameInstance->life = gameInstance->lifeMax;
 		gameInstance->collectables = 0;
+	}
+}
+
+void AMainCharacter_CPP::GetCollectable(ACollectableTube_CPP* collectable)
+{
+	UMyGameInstance_CPP* gameInstance = Cast<UMyGameInstance_CPP>(GetGameInstance());
+	if (IsValid(gameInstance))
+	{
+		gameInstance->collectables += 1;
+		gameplayWidget->UpdateCollectableText();
+	}
+}
+
+void AMainCharacter_CPP::GetHeal()
+{
+	UMyGameInstance_CPP* gameInstance = Cast<UMyGameInstance_CPP>(GetGameInstance());
+	if (IsValid(gameInstance))
+	{
+		gameInstance->life += healAmount;
+		
+		if (gameInstance->life >= gameInstance->lifeMax)
+		{
+			gameInstance->life = gameInstance->lifeMax;
+		}
+		
+		gameplayWidget->UpdateLifeBar();
 	}
 }
 

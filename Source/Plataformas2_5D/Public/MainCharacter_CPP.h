@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CollectableTube_CPP.h"
 #include "UI_CPP.h"
 #include "GameFramework/Character.h"
 #include "Camera/CameraComponent.h"
@@ -39,6 +40,8 @@ public:
 	float damage;
 	UPROPERTY(EditAnywhere, Category = Values)
 	float specialDamage;
+	UPROPERTY(EditAnywhere, Category = Values)
+	float healAmount;
 	bool isHit;
 	
 	FTimerHandle timer;
@@ -120,4 +123,6 @@ public:
 	void TakeDamage(float _damage);
 	void StopHit();
 	void ResetInstance();
+	void GetCollectable(ACollectableTube_CPP* collectable);
+	void GetHeal();
 };

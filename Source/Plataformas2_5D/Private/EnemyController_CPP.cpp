@@ -5,6 +5,7 @@
 
 #include "AIController.h"
 #include "MainCharacter_CPP.h"
+#include "Components/CapsuleComponent.h"
 
 // Sets default values
 AEnemyController_CPP::AEnemyController_CPP()
@@ -98,6 +99,8 @@ void AEnemyController_CPP::TakeDamage(float _damage)
 		StopAnimMontage(hitAnimMontage);
 		StopAnimMontage(attackAnimMontage);
 		death = true;
+		DisableColliders();
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	}
 	else
 	{

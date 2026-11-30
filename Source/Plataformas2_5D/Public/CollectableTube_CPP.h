@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/TimelineComponent.h"
 #include "GameFramework/Actor.h"
 #include "CollectableTube_CPP.generated.h"
 
@@ -21,12 +22,23 @@ protected:
 	virtual void BeginPlay() override;
 
 public:
+	//Components
 	UPROPERTY(EditAnywhere)
 	UCapsuleComponent* collider;
 	UPROPERTY(EditAnywhere)
 	UPrimitiveComponent* mesh;
+	UPROPERTY()
+	UTimelineComponent* timeline;
+	UPROPERTY(EditAnywhere, Category = Animation)
+	UCurveFloat* curve;
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
+	
+	UFUNCTION()
+	void OnPlayerBeginOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor, 
+		UPrimitiveComponent* otherComponent, int otherBodyIndex,
+		bool fromSweep, const FHitResult& sweepResult);
+	UFUNCTION()
+	void TimelineProgress(float progress);
 };
