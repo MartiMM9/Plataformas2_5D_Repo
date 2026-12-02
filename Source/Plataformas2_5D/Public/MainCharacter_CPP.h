@@ -113,6 +113,7 @@ public:
 	void SpecialAttack(const FInputActionValue& value);
 	void Jumping(const FInputActionValue& value);
 	void Crouching(const FInputActionValue& value);
+	void StopCrouching(const FInputActionValue& value);
 	void Pause(const FInputActionValue& value);
 	UFUNCTION()
 	void OnAttackBeginOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor, 

@@ -44,7 +44,6 @@ void AEnemyController_CPP::BeginPlay()
 void AEnemyController_CPP::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 	if (playerDetected && !isPunching && !death && IsValid(player) && !player->death)
 	{
 		AAIController* aiController = Cast<AAIController>(GetController());

@@ -100,7 +100,7 @@ void AMainCharacter_CPP::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	enhancedComponent->BindAction(attackAction, ETriggerEvent::Started, this, &AMainCharacter_CPP::Attack);
 	enhancedComponent->BindAction(specialAttackAction, ETriggerEvent::Started, this, &AMainCharacter_CPP::SpecialAttack);
 	enhancedComponent->BindAction(crouchAction, ETriggerEvent::Started, this, &AMainCharacter_CPP::Crouching);
-	enhancedComponent->BindAction(crouchAction, ETriggerEvent::Completed, this, &AMainCharacter_CPP::Crouching);
+	enhancedComponent->BindAction(crouchAction, ETriggerEvent::Completed, this, &AMainCharacter_CPP::StopCrouching);
 	enhancedComponent->BindAction(pauseAction, ETriggerEvent::Started, this, &AMainCharacter_CPP::Pause);
 }
 
@@ -228,7 +228,7 @@ void AMainCharacter_CPP::Jumping(const FInputActionValue& value)
 
 void AMainCharacter_CPP::Crouching(const FInputActionValue& value)
 {
-	if (death)
+	if (death || GetCharacterMovement()->IsFalling())
 	{
 		return;
 	}
@@ -236,10 +236,21 @@ void AMainCharacter_CPP::Crouching(const FInputActionValue& value)
 	if (!IsCrouched())
 	{
 		Crouch();
+		Camera->SetRelativeLocation(FVector(0, 700, 128));
 	}
-	else
+}
+
+void AMainCharacter_CPP::StopCrouching(const FInputActionValue& value)
+{
+	if (death || GetCharacterMovement()->IsFalling())
+	{
+		return;
+	}
+	
+	if (IsCrouched())
 	{
 		UnCrouch();
+		Camera->SetRelativeLocation(FVector(0, 700, 80));
 	}
 }
 
@@ -297,7 +308,7 @@ void AMainCharacter_CPP::TakeDamage(float _damage)
 		return;
 	}
 	
-	gameInstance->life -= damage;
+	gameInstance->life -= _damage;
 	
 	APlayerController* playerController = Cast<APlayerController>(Controller);
 	if (!IsValid(playerController))
